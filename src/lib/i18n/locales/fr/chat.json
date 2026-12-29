@@ -400,5 +400,26 @@
 				"saveFailed": "Impossible d’activer GIPHY"
 			}
 		}
+	},
+	"videoCall": {
+		"title": "Appel vidéo",
+		"confirm": "Appeler cette personne en vidéo ?",
+		"start": "Lancer l’appel vidéo",
+		"microphone": "Micro",
+		"camera": "Caméra",
+		"hangUp": "Raccrocher",
+		"status": {
+			"calling": "Appel en cours…",
+			"ringing": "Ça sonne…",
+			"talking": "En communication",
+			"ended": "Appel terminé",
+			"noAnswer": "Pas de réponse",
+			"offline": "Impossible d’appeler cette personne pour le moment. Elle est peut-être hors ligne.",
+			"outOfTime": "Votre temps d’appel vidéo est épuisé.",
+			"failed": "L’appel n’a pas pu démarrer ou a été interrompu."
+		},
+		"incoming": "Appel vidéo entrant",
+		"answer": "Répondre",
+		"decline": "Refuser"
 	}
 }

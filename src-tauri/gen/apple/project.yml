@@ -1,6 +1,6 @@
 name: open-grind
 options:
-  bundleIdPrefix: org.opengrind.app
+  bundleIdPrefix: org.opengrind.videotest
   deploymentTarget:
     iOS: 16.4
 configs:
@@ -10,8 +10,8 @@ settingGroups:
   app:
     base:
       PRODUCT_NAME: Open Grind
-      PRODUCT_BUNDLE_IDENTIFIER: org.opengrind.app
-      DEVELOPMENT_TEAM: L3W5ZXTBAF
+      PRODUCT_BUNDLE_IDENTIFIER: org.opengrind.videotest
+      DEVELOPMENT_TEAM: AAAAAAAAAA
 targets:
   open-grind_iOS:
     type: application
@@ -111,8 +111,8 @@ targets:
     settings:
       base:
         PRODUCT_NAME: NotificationService
-        PRODUCT_BUNDLE_IDENTIFIER: org.opengrind.app.NotificationService
-        DEVELOPMENT_TEAM: L3W5ZXTBAF
+        PRODUCT_BUNDLE_IDENTIFIER: org.opengrind.videotest.NotificationService
+        DEVELOPMENT_TEAM: AAAAAAAAAA
         APPLICATION_EXTENSION_API_ONLY: true
         ENABLE_BITCODE: false
         ARCHS: [arm64]

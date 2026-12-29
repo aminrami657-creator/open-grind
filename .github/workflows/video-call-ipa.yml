@@ -1,0 +1,32 @@
+# Builds the sideload IPA of this branch (bundle ID org.opengrind.videotest).
+name: Video call test IPA
+
+on:
+  push:
+    branches: [video-call-build]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  ipa:
+    runs-on: xcode-27
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: recursive
+
+      - uses: cachix/install-nix-action@8aa03977d8d733052d78f4e008a241fd1dbf36b3 # v31.10.6
+
+      - name: Build
+        run: |
+          sudo xcode-select --switch /Applications/Xcode_27.app/Contents/Developer
+          nix run .#build-ios
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: open-grind-videotest-ipa
+          path: src-tauri/target/release/artifacts/*.ipa
+          if-no-files-found: error

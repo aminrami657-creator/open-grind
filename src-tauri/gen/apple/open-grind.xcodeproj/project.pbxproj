@@ -629,7 +629,7 @@
 				CODE_SIGN_ENTITLEMENTS = "open-grind_iOS/open-grind_iOS.entitlements";
 				CODE_SIGN_IDENTITY = "iPhone Developer";
 				COMPRESS_PNG_FILES = NO;
-				DEVELOPMENT_TEAM = "L3W5ZXTBAF";
+				DEVELOPMENT_TEAM = "AAAAAAAAAA";
 				ENABLE_BITCODE = NO;
 				"EXCLUDED_ARCHS[sdk=iphoneos*]" = x86_64;
 				FRAMEWORK_SEARCH_PATHS = (
@@ -644,7 +644,7 @@
 				"LIBRARY_SEARCH_PATHS[arch=arm64]" = "$(inherited) $(PROJECT_DIR)/Externals/arm64/$(CONFIGURATION) $(SDKROOT)/usr/lib/swift $(DEVELOPER_DIR)/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/$(PLATFORM_NAME) $(DEVELOPER_DIR)/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift-5.0/$(PLATFORM_NAME)";
 				"LIBRARY_SEARCH_PATHS[arch=x86_64]" = "$(inherited) $(PROJECT_DIR)/Externals/x86_64/$(CONFIGURATION) $(SDKROOT)/usr/lib/swift $(DEVELOPER_DIR)/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/$(PLATFORM_NAME) $(DEVELOPER_DIR)/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift-5.0/$(PLATFORM_NAME)";
 				OTHER_LDFLAGS = "$(inherited) -Wl,-objc_stubs_small";
-				PRODUCT_BUNDLE_IDENTIFIER = org.opengrind.app;
+				PRODUCT_BUNDLE_IDENTIFIER = org.opengrind.videotest;
 				PRODUCT_NAME = "Open Grind";
 				SDKROOT = iphoneos;
 				STRIP_PNG_TEXT = NO;
@@ -661,7 +661,7 @@
 					arm64,
 				);
 				CODE_SIGN_ENTITLEMENTS = NotificationService/NotificationService.entitlements;
-				DEVELOPMENT_TEAM = "L3W5ZXTBAF";
+				DEVELOPMENT_TEAM = "AAAAAAAAAA";
 				ENABLE_BITCODE = NO;
 				INFOPLIST_FILE = NotificationService/Info.plist;
 				LD_RUNPATH_SEARCH_PATHS = (
@@ -670,7 +670,7 @@
 					"@executable_path/../../Frameworks",
 				);
 				OTHER_LDFLAGS = "$(inherited) $(DERIVED_FILE_DIR)/libog_nse.a";
-				PRODUCT_BUNDLE_IDENTIFIER = org.opengrind.app.NotificationService;
+				PRODUCT_BUNDLE_IDENTIFIER = org.opengrind.videotest.NotificationService;
 				PRODUCT_NAME = NotificationService;
 				SDKROOT = iphoneos;
 				SKIP_INSTALL = YES;
@@ -687,7 +687,7 @@
 					arm64,
 				);
 				CODE_SIGN_ENTITLEMENTS = NotificationService/NotificationService.entitlements;
-				DEVELOPMENT_TEAM = "L3W5ZXTBAF";
+				DEVELOPMENT_TEAM = "AAAAAAAAAA";
 				ENABLE_BITCODE = NO;
 				INFOPLIST_FILE = NotificationService/Info.plist;
 				LD_RUNPATH_SEARCH_PATHS = (
@@ -696,7 +696,7 @@
 					"@executable_path/../../Frameworks",
 				);
 				OTHER_LDFLAGS = "$(inherited) $(DERIVED_FILE_DIR)/libog_nse.a";
-				PRODUCT_BUNDLE_IDENTIFIER = org.opengrind.app.NotificationService;
+				PRODUCT_BUNDLE_IDENTIFIER = org.opengrind.videotest.NotificationService;
 				PRODUCT_NAME = NotificationService;
 				SDKROOT = iphoneos;
 				SKIP_INSTALL = YES;
@@ -716,7 +716,7 @@
 				CODE_SIGN_ENTITLEMENTS = "open-grind_iOS/open-grind_iOS.entitlements";
 				CODE_SIGN_IDENTITY = "iPhone Developer";
 				COMPRESS_PNG_FILES = NO;
-				DEVELOPMENT_TEAM = "L3W5ZXTBAF";
+				DEVELOPMENT_TEAM = "AAAAAAAAAA";
 				ENABLE_BITCODE = NO;
 				"EXCLUDED_ARCHS[sdk=iphoneos*]" = x86_64;
 				FRAMEWORK_SEARCH_PATHS = (
@@ -731,7 +731,7 @@
 				"LIBRARY_SEARCH_PATHS[arch=arm64]" = "$(inherited) $(PROJECT_DIR)/Externals/arm64/$(CONFIGURATION) $(SDKROOT)/usr/lib/swift $(DEVELOPER_DIR)/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/$(PLATFORM_NAME) $(DEVELOPER_DIR)/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift-5.0/$(PLATFORM_NAME)";
 				"LIBRARY_SEARCH_PATHS[arch=x86_64]" = "$(inherited) $(PROJECT_DIR)/Externals/x86_64/$(CONFIGURATION) $(SDKROOT)/usr/lib/swift $(DEVELOPER_DIR)/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/$(PLATFORM_NAME) $(DEVELOPER_DIR)/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift-5.0/$(PLATFORM_NAME)";
 				OTHER_LDFLAGS = "$(inherited) -Wl,-objc_stubs_small";
-				PRODUCT_BUNDLE_IDENTIFIER = org.opengrind.app;
+				PRODUCT_BUNDLE_IDENTIFIER = org.opengrind.videotest;
 				PRODUCT_NAME = "Open Grind";
 				SDKROOT = iphoneos;
 				STRIP_PNG_TEXT = NO;

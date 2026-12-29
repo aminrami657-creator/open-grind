@@ -8,6 +8,7 @@
 	import { topChrome } from "#lib/util/screen-chrome.svelte.ts";
 	import { getConversationState } from "../conversation-state.svelte";
 	import ConversationNavBarProfile from "./ConversationNavBarProfile.svelte";
+	import VideoCallButton from "./VideoCallButton.svelte";
 
 	const conversationState = $derived(getConversationState()());
 </script>
@@ -30,6 +31,13 @@
 	</BackLink>
 	{#if conversationState.profile !== null}
 		<ConversationNavBarProfile profile={conversationState.profile} />
+		{#key conversationState.conversationId}
+			<VideoCallButton
+				targetProfileId={conversationState.profile.profileId}
+				ourProfileId={conversationState.ourProfileId}
+				name={conversationState.profile.name}
+			/>
+		{/key}
 	{:else if conversationState.error}
 		<span class="flex-1">{t("chat.conversation.errors.loadFailed")}</span>
 	{:else}

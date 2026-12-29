@@ -392,5 +392,26 @@
 				"saveFailed": "Couldn’t enable GIPHY"
 			}
 		}
+	},
+	"videoCall": {
+		"title": "Video call",
+		"confirm": "Call this person with video?",
+		"start": "Start video call",
+		"microphone": "Microphone",
+		"camera": "Camera",
+		"hangUp": "Hang up",
+		"status": {
+			"calling": "Calling…",
+			"ringing": "Ringing…",
+			"talking": "In call",
+			"ended": "Call ended",
+			"noAnswer": "No answer",
+			"offline": "They can’t be called right now. They may be offline.",
+			"outOfTime": "Your video call time is used up.",
+			"failed": "The call could not start or was lost."
+		},
+		"incoming": "Incoming video call",
+		"answer": "Answer",
+		"decline": "Decline"
 	}
 }

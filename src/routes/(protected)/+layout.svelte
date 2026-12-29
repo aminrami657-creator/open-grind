@@ -7,6 +7,7 @@
 	import ScreenStack from "#lib/components/navigation/stack/ScreenStack.svelte";
 	import ChildSafetyBar from "#lib/components/report/ChildSafetyBar.svelte";
 	import MediaDropOverlay from "#lib/components/shared/MediaDropOverlay.svelte";
+	import IncomingVideoCall from "#lib/components/video-call/IncomingVideoCall.svelte";
 	import { restoreStrandedLocation } from "#lib/entitlements/honduras-hold.ts";
 	import { reopenAfterDisguiseRestart } from "#lib/platform/disguise.svelte.ts";
 	import { listenForKeyboardMedia } from "#lib/platform/keyboard-media.svelte.ts";
@@ -16,7 +17,13 @@
 	import { retryBrokenMediaWhenOnline } from "#lib/util/media-retry-signals.ts";
 	import { settingsTrail } from "./(navbar)/settings/(subpage)/subpage-routes";
 
-	let { children }: { children: import("svelte").Snippet } = $props();
+	let {
+		data,
+		children,
+	}: {
+		data?: { ourProfileId: number };
+		children: import("svelte").Snippet;
+	} = $props();
 
 	guardDeletedPages();
 	trackScreenSnapshots();
@@ -48,3 +55,6 @@
 <ChildSafetyBar />
 <MediaDropOverlay />
 <RefreshAnnouncements />
+{#if data}
+	<IncomingVideoCall ourProfileId={data.ourProfileId} />
+{/if}

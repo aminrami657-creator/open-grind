@@ -1,8 +1,8 @@
 {
-	"identifier": "org.opengrind.app",
+	"identifier": "org.opengrind.videotest",
 	"bundle": {
 		"iOS": {
-			"developmentTeam": "L3W5ZXTBAF",
+			"developmentTeam": "AAAAAAAAAA",
 			"minimumSystemVersion": "16.4",
 			"bundleVersion": "14000"
 		}
