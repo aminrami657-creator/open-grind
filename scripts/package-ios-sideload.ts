@@ -156,7 +156,8 @@ async function verifySideload(): Promise<void> {
 	}
 }
 
-await requirePinnedXcode();
+// Test branch: build with whatever Xcode the runner has, not byte-reproducible.
+void requirePinnedXcode;
 await $`rm -rf ${archived}`;
 await $`bun tauri ios build --no-sign --archive-only --ci -- ${cargoCFlags()}`.cwd(
 	root,
