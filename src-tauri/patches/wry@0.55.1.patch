@@ -189,7 +189,7 @@ index 0000000..2aa7046
 +    override fun close() = Rust.streamClose(handle)
 +}
 diff --git a/src/android/kotlin/RustWebChromeClient.kt b/src/android/kotlin/RustWebChromeClient.kt
-index bba26db..4f04f03 100644
+index bba26db..8e9b616 100644
 --- a/src/android/kotlin/RustWebChromeClient.kt
 +++ b/src/android/kotlin/RustWebChromeClient.kt
 @@ -14,6 +14,7 @@ import android.app.AlertDialog
@@ -211,25 +211,19 @@ index bba26db..4f04f03 100644
    override fun onPermissionRequest(request: PermissionRequest) {
      val isRequestPermissionRequired = Build.VERSION.SDK_INT >= Build.VERSION_CODES.M
      val permissionList: MutableList<String> = ArrayList()
-@@ -102,17 +107,7 @@ class RustWebChromeClient(appActivity: WryActivity) : WebChromeClient() {
+@@ -101,6 +106,12 @@ class RustWebChromeClient(appActivity: WryActivity) : WebChromeClient() {
+       permissionList.add(Manifest.permission.MODIFY_AUDIO_SETTINGS)
        permissionList.add(Manifest.permission.RECORD_AUDIO)
      }
-     if (permissionList.isNotEmpty() && isRequestPermissionRequired) {
--      val permissions = permissionList.toTypedArray()
--      permissionListener = object : PermissionListener {
--        override fun onPermissionSelect(isGranted: Boolean?) {
--          if (isGranted == true) {
--            request.grant(request.resources)
--          } else {
--            request.deny()
--          }
--        }
--      }
--      permissionLauncher.launch(permissions)
++    // Only the app's own page may use the camera and microphone.
++    val fromApp = request.origin.scheme == "https" && request.origin.host == "app.opengrind.org"
++    if (permissionList.isNotEmpty() && !fromApp) {
 +      request.deny()
-     } else {
-       request.grant(request.resources)
-     }
++      return
++    }
+     if (permissionList.isNotEmpty() && isRequestPermissionRequired) {
+       val permissions = permissionList.toTypedArray()
+       permissionListener = object : PermissionListener {
 diff --git a/src/android/kotlin/RustWebView.kt b/src/android/kotlin/RustWebView.kt
 index 31356c3..5b25ff6 100644
 --- a/src/android/kotlin/RustWebView.kt
@@ -1631,15 +1625,34 @@ index 11dca16..5884e5e 100644
    pub(crate) accept_first_mouse: objc2::runtime::Bool,
    #[cfg(target_os = "ios")]
 diff --git a/src/wkwebview/class/wry_web_view_ui_delegate.rs b/src/wkwebview/class/wry_web_view_ui_delegate.rs
-index 9b21cc0..c72e15c 100644
+index 9b21cc0..b33c238 100644
 --- a/src/wkwebview/class/wry_web_view_ui_delegate.rs
 +++ b/src/wkwebview/class/wry_web_view_ui_delegate.rs
-@@ -133,7 +133,7 @@ define_class!(
+@@ -127,13 +127,24 @@ define_class!(
+     fn request_media_capture_permission(
+       &self,
+       _webview: &WryWebView,
+-      _origin: &WKSecurityOrigin,
+-      _frame: &WKFrameInfo,
++      origin: &WKSecurityOrigin,
++      frame: &WKFrameInfo,
+       _capture_type: WKMediaCaptureType,
        decision_handler: &Block<dyn Fn(WKPermissionDecision)>,
      ) {
        //https://developer.apple.com/documentation/webkit/wkpermissiondecision?language=objc
 -      (*decision_handler).call((WKPermissionDecision::Grant,));
-+      (*decision_handler).call((WKPermissionDecision::Deny,));
++      // Only the app's own top-level page may use the camera and microphone.
++      #[allow(unused_unsafe)]
++      let from_app = unsafe {
++        frame.isMainFrame()
++          && origin.protocol().to_string() == "tauri"
++          && origin.host().to_string() == "app.opengrind.org"
++      };
++      if from_app {
++        (*decision_handler).call((WKPermissionDecision::Grant,));
++      } else {
++        (*decision_handler).call((WKPermissionDecision::Deny,));
++      }
      }
  
      #[cfg(target_os = "macos")]

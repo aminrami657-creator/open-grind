@@ -1,0 +1,44 @@
+# Builds the Android test APK (arm64) of this branch.
+name: Video call test APK
+
+on:
+  push:
+    branches: [video-call-build]
+
+permissions:
+  contents: read
+
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - name: Free disk space
+        run: sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL
+
+      - uses: actions/checkout@v4
+        with:
+          submodules: recursive
+
+      - uses: cachix/install-nix-action@8aa03977d8d733052d78f4e008a241fd1dbf36b3 # v31.10.6
+        with:
+          enable_kvm: false
+
+      - name: Make a throwaway signing key
+        run: |
+          password="$(openssl rand -hex 16)"
+          keytool -genkeypair -keystore "$RUNNER_TEMP/test.jks" -alias test -keyalg RSA -keysize 2048 \
+            -validity 3650 -storepass "$password" -keypass "$password" -dname "CN=Video call test"
+          printf 'keyAlias=test\npassword=%s\nstoreFile=%s\n' "$password" "$RUNNER_TEMP/test.jks" > "$RUNNER_TEMP/keystore.properties"
+          echo "OPEN_GRIND_KEYSTORE_PROPERTIES=$RUNNER_TEMP/keystore.properties" >> "$GITHUB_ENV"
+
+      - name: Build
+        env:
+          OPEN_GRIND_ANDROID_ABI: aarch64
+        run: nix run .#build-android
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: open-grind-videotest-apk
+          path: src-tauri/gen/android/app/build/outputs/apk/*/release/*.apk
+          if-no-files-found: error

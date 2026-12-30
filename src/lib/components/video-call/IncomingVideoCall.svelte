@@ -78,7 +78,7 @@
 
 	onMount(() => {
 		// Only the iOS build declares the camera permission.
-		if (currentPlatform() !== "ios") return;
+		if (!["ios", "android"].includes(currentPlatform())) return;
 		const listening = ws.on(
 			INCOMING_CALL_EVENT,
 			incomingCallEventSchema,

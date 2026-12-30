@@ -25,7 +25,7 @@
 	let remaining = $state<number | null>(null);
 
 	// Only the iOS build declares the camera permission.
-	const supported = currentPlatform() === "ios";
+	const supported = ["ios", "android"].includes(currentPlatform());
 
 	async function prompt() {
 		open = true;

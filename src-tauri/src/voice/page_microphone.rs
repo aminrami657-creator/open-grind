@@ -145,30 +145,20 @@ mod tests {
 	}
 
 	#[test]
-	fn android_refuses_a_page_that_asks_to_capture_without_prompting() {
+	fn android_lets_only_the_app_page_capture() {
 		let path = "src/android/kotlin/RustWebChromeClient.kt";
-		let prompt = "permissionLauncher.launch(permissions)";
-		let refusal = "\
-if (permissionList.isNotEmpty() && isRequestPermissionRequired) {
-request.deny()
-} else {
-";
-
-		assert!(pristine(path).contains(prompt));
-		assert!(!patched(path).contains(prompt));
-		assert!(!pristine(path).contains(refusal));
-		assert!(patched(path).contains(refusal));
+		assert!(patched(path).contains(
+			"request.origin.host == \"app.opengrind.org\""
+		));
+		assert!(patched(path).contains("!fromApp) {\nrequest.deny()"));
 	}
 
 	#[test]
-	fn apple_refuses_a_page_that_asks_to_capture() {
+	fn apple_lets_only_the_app_page_capture() {
 		let path = "src/wkwebview/class/wry_web_view_ui_delegate.rs";
-		let grant = "(*decision_handler).call((WKPermissionDecision::Grant,));";
-		let deny = "(*decision_handler).call((WKPermissionDecision::Deny,));";
-
-		assert!(pristine(path).contains(grant));
-		assert!(!patched(path).contains(grant));
-		assert!(patched(path).contains(deny));
+		assert!(patched(path).contains("frame.isMainFrame()"));
+		assert!(patched(path)
+			.contains("origin.host().to_string() == \"app.opengrind.org\""));
 	}
 
 	#[test]
