@@ -97,6 +97,8 @@ fn declare_push_server() -> bool {
 
 const TAURI_IOS_CONF: &str = "tauri.ios.conf.json";
 const OFFICIAL_BUNDLE_IDENTIFIER: &str = "org.opengrind.app";
+// Test branch: installs beside the official app, without message pushes.
+const TEST_BUNDLE_IDENTIFIER: &str = "org.opengrind.videotest";
 
 fn declare_bundle_identifier(target_os: &str, custom_push: bool) {
 	println!("cargo:rerun-if-changed={TAURI_IOS_CONF}");
@@ -109,7 +111,10 @@ fn declare_bundle_identifier(target_os: &str, custom_push: bool) {
 		.expect("tauri.ios.conf.json names the app's identifier");
 	println!("cargo:rustc-env=OPEN_GRIND_BUNDLE_ID={identifier}");
 	assert!(
-		target_os != "ios" || identifier == OFFICIAL_BUNDLE_IDENTIFIER || custom_push,
+		target_os != "ios"
+			|| identifier == OFFICIAL_BUNDLE_IDENTIFIER
+			|| identifier == TEST_BUNDLE_IDENTIFIER
+			|| custom_push,
 		"{identifier} can't receive pushes from push.opengrind.org, which sends only to {OFFICIAL_BUNDLE_IDENTIFIER}; set OPEN_GRIND_PUSH_URL, OPEN_GRIND_PUSH_RELAY_KEY and OPEN_GRIND_PUSH_VAPID_KEY to your own push server"
 	);
 }
