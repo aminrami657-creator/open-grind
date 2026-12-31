@@ -24,6 +24,12 @@ jobs:
         with:
           enable_kvm: false
 
+      - name: Install beside an existing copy
+        run: |
+          gradle=src-tauri/gen/android/app/build.gradle.kts
+          sed -i 's/applicationId = "org.opengrind"$/applicationId = "org.opengrind.videotest"/' "$gradle"
+          grep -q 'applicationId = "org.opengrind.videotest"' "$gradle"
+
       - name: Make a throwaway signing key
         run: |
           password="$(openssl rand -hex 16)"
