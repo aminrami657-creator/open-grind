@@ -30,13 +30,23 @@ jobs:
           sed -i 's/applicationId = "org.opengrind"$/applicationId = "org.opengrind.videotest"/' "$gradle"
           grep -q 'applicationId = "org.opengrind.videotest"' "$gradle"
 
-      - name: Make a throwaway signing key
+      # Kept between builds, so a new test APK installs over the last one.
+      - uses: actions/cache@v4
+        with:
+          path: ${{ runner.temp }}/test-signing
+          key: videotest-signing-v1
+
+      - name: Make or reuse the test signing key
         run: |
-          password="$(openssl rand -hex 16)"
-          keytool -genkeypair -keystore "$RUNNER_TEMP/test.jks" -alias test -keyalg RSA -keysize 2048 \
-            -validity 3650 -storepass "$password" -keypass "$password" -dname "CN=Video call test"
-          printf 'keyAlias=test\npassword=%s\nstoreFile=%s\n' "$password" "$RUNNER_TEMP/test.jks" > "$RUNNER_TEMP/keystore.properties"
-          echo "OPEN_GRIND_KEYSTORE_PROPERTIES=$RUNNER_TEMP/keystore.properties" >> "$GITHUB_ENV"
+          mkdir -p "$RUNNER_TEMP/test-signing"
+          cd "$RUNNER_TEMP/test-signing"
+          if [ ! -f keystore.properties ]; then
+            password="$(openssl rand -hex 16)"
+            keytool -genkeypair -keystore "$PWD/test.jks" -alias test -keyalg RSA -keysize 2048 \
+              -validity 3650 -storepass "$password" -keypass "$password" -dname "CN=Video call test"
+            printf 'keyAlias=test\npassword=%s\nstoreFile=%s\n' "$password" "$PWD/test.jks" > keystore.properties
+          fi
+          echo "OPEN_GRIND_KEYSTORE_PROPERTIES=$PWD/keystore.properties" >> "$GITHUB_ENV"
 
       - name: Build
         env:

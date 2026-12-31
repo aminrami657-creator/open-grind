@@ -105,7 +105,7 @@
 		{#if incoming && answered}
 			{@const { channelId } = incoming}
 			<CallSession
-				begin={(views, onStatus) =>
+				begin={(views, onStatus, onStep) =>
 					startIncomingCall({
 						channelId,
 						ourProfileId,
@@ -113,6 +113,7 @@
 						createMedia: createAgoraMedia,
 						views,
 						onStatus,
+						onStep,
 					})}
 				onclose={reset}
 			/>

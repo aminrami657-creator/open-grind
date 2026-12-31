@@ -18,11 +18,13 @@
 		begin: (
 			views: { local: HTMLElement; remote: HTMLElement },
 			onStatus: (status: CallStatus) => void,
+			onStep: (step: string) => void,
 		) => OutgoingCall;
 		onclose: () => void;
 	} = $props();
 
 	let status = $state<CallStatus>("calling");
+	let step = $state("");
 	let microphone = $state(true);
 	let camera = $state(true);
 	let local: HTMLDivElement;
@@ -38,6 +40,7 @@
 		call = untrack(() => begin)(
 			{ local, remote },
 			(next) => (status = next),
+			(next) => (step = next),
 		);
 	});
 
@@ -51,6 +54,7 @@
 <p class="text-muted-foreground" aria-live="polite">
 	{t(`chat.videoCall.status.${status}`)}
 </p>
+<p class="text-muted-foreground text-xs" dir="ltr">{step}</p>
 <div class="relative min-h-72 flex-1 overflow-hidden rounded-2xl bg-black">
 	<div bind:this={remote} class="absolute inset-0"></div>
 	<div

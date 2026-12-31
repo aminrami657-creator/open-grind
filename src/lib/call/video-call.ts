@@ -26,6 +26,7 @@ type CallOptions = {
 	createMedia: CallMediaFactory;
 	views: { local: HTMLElement; remote: HTMLElement };
 	onStatus: (status: CallStatus) => void;
+	onStep?: (step: string) => void;
 };
 
 export function startOutgoingCall({
@@ -57,6 +58,7 @@ function runCall({
 	createMedia,
 	views,
 	onStatus,
+	onStep,
 }: CallOptions & {
 	/** Known before joining for an incoming call: hanging up declines it. */
 	channelId?: string;
@@ -103,10 +105,12 @@ function runCall({
 				);
 			},
 			failed: () => finish("failed"),
+			step: (name) => onStep?.(name),
 		});
 		// Camera and microphone first: a refusal must not ring the other person.
 		await media.prepare();
 		if (over) return;
+		onStep?.("3 grindr server");
 		const session = await open();
 		// Hung up while Grindr was answering: the channel still has to be left.
 		if (over) {
@@ -134,6 +138,8 @@ function runCall({
 
 	run().catch((error: unknown) => {
 		console.error("[video-call]", error);
+		const { name, message } = error as { name?: string; message?: string };
+		onStep?.(`error: ${name}: ${message}`.slice(0, 200));
 		// Grindr answers 400 when the person can't be called: offline.
 		const status = (error as { response?: { status?: number } }).response
 			?.status;

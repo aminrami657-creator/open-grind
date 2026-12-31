@@ -73,7 +73,7 @@
 		</Dialog.Header>
 		{#if started}
 			<CallSession
-				begin={(views, onStatus) =>
+				begin={(views, onStatus, onStep) =>
 					startOutgoingCall({
 						targetProfileId,
 						ourProfileId,
@@ -81,6 +81,7 @@
 						createMedia: createAgoraMedia,
 						views,
 						onStatus,
+						onStep,
 					})}
 				onclose={close}
 			/>

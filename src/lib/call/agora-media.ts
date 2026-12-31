@@ -9,6 +9,8 @@ export type MediaEvents = {
 	remoteLeft(): void;
 	tokenExpiring(): void;
 	failed(): void;
+	/** Test build: names the step being waited on, to report a stuck call. */
+	step?(name: string): void;
 };
 
 export type CallMedia = {
@@ -50,8 +52,10 @@ export const createAgoraMedia: CallMediaFactory = (views, events) => {
 
 	return {
 		async prepare() {
+			events.step?.("1 sdk");
 			const AgoraRTC = await loadSdk();
 			AgoraRTC.disableLogUpload();
+			events.step?.("2 camera+mic");
 			const [mic, cam] = await AgoraRTC.createMicrophoneAndCameraTracks(
 				{},
 				{ encoderConfig: "360p_7" },
@@ -86,9 +90,12 @@ export const createAgoraMedia: CallMediaFactory = (views, events) => {
 			let failure: unknown;
 			for (const uid of uids) {
 				try {
+					events.step?.("4 agora join");
 					await rtc.join(appId, channel, token, uid);
 					if (closed) return release();
+					events.step?.("5 publish");
 					await rtc.publish([mic, cam]);
+					events.step?.("6 waiting for peer");
 					return;
 				} catch (error) {
 					failure = error;
