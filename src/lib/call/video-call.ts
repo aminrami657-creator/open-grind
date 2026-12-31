@@ -141,10 +141,19 @@ function runCall({
 	run().catch((error: unknown) => {
 		console.error("[video-call]", error);
 		const { name, message } = error as { name?: string; message?: string };
-		onStep?.(`error: ${name}: ${message}`.slice(0, 200));
+		// Test build: which request Grindr refused, and what it answered.
+		const { request, response } = error as {
+			request?: { method: string; path: string };
+			response?: { status: number; body: string } | null;
+		};
+		onStep?.(
+			(request
+				? `error ${response?.status}: ${request.method} ${request.path} ${response?.body ?? ""}`
+				: `error: ${name}: ${message}`
+			).slice(0, 300),
+		);
 		// Grindr answers 400 when the person can't be called: offline.
-		const status = (error as { response?: { status?: number } }).response
-			?.status;
+		const status = response?.status;
 		finish(status === 400 && channel === undefined ? "offline" : "failed");
 	});
 
