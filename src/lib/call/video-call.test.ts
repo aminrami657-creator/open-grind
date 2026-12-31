@@ -65,6 +65,7 @@ function setup(
 		setMicrophone: vi.fn(async () => {}),
 		setCamera: vi.fn(async () => {}),
 		switchCamera: vi.fn(async () => {}),
+		setSpeaker: vi.fn(),
 		close: vi.fn(async () => {}),
 	};
 	const statuses: string[] = [];
@@ -180,6 +181,7 @@ describe("incoming call", () => {
 			setMicrophone: vi.fn(async () => {}),
 			setCamera: vi.fn(async () => {}),
 			switchCamera: vi.fn(async () => {}),
+			setSpeaker: vi.fn(),
 			close: vi.fn(async () => {}),
 		};
 		const call = startIncomingCall({

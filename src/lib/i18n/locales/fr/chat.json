@@ -407,6 +407,7 @@
 		"start": "Lancer l’appel vidéo",
 		"microphone": "Micro",
 		"camera": "Caméra",
+		"speaker": "Son de l’interlocuteur",
 		"switchCamera": "Changer de caméra",
 		"hangUp": "Raccrocher",
 		"status": {

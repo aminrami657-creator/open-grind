@@ -2,6 +2,7 @@ import type {
 	IAgoraRTCClient,
 	ICameraVideoTrack,
 	IMicrophoneAudioTrack,
+	IRemoteAudioTrack,
 } from "agora-rtc-sdk-ng";
 
 export type MediaEvents = {
@@ -26,6 +27,8 @@ export type CallMedia = {
 	setMicrophone(enabled: boolean): Promise<void>;
 	setCamera(enabled: boolean): Promise<void>;
 	switchCamera(facingMode: "user" | "environment"): Promise<void>;
+	/** Silences the other side on this phone only. */
+	setSpeaker(enabled: boolean): void;
 	close(): Promise<void>;
 };
 
@@ -39,6 +42,8 @@ export const createAgoraMedia: CallMediaFactory = (views, events) => {
 	let microphone: IMicrophoneAudioTrack | undefined;
 	let camera: ICameraVideoTrack | undefined;
 	let closed = false;
+	let speaker = true;
+	let voice: IRemoteAudioTrack | undefined;
 
 	const release = async () => {
 		microphone?.close();
@@ -79,7 +84,11 @@ export const createAgoraMedia: CallMediaFactory = (views, events) => {
 			rtc.on("user-published", (user, kind) => {
 				void rtc.subscribe(user, kind).then(() => {
 					if (kind === "video") user.videoTrack?.play(views.remote);
-					else user.audioTrack?.play();
+					else {
+						voice = user.audioTrack;
+						voice?.setVolume(speaker ? 100 : 0);
+						voice?.play();
+					}
 				}, console.error);
 			});
 			rtc.on("token-privilege-will-expire", () => events.tokenExpiring());
@@ -116,6 +125,10 @@ export const createAgoraMedia: CallMediaFactory = (views, events) => {
 		},
 		async switchCamera(facingMode) {
 			await camera?.setDevice({ facingMode });
+		},
+		setSpeaker(enabled) {
+			speaker = enabled;
+			voice?.setVolume(enabled ? 100 : 0);
 		},
 		async close() {
 			closed = true;

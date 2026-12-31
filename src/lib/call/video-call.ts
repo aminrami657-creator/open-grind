@@ -19,6 +19,7 @@ export type OutgoingCall = {
 	setMicrophone(enabled: boolean): void;
 	setCamera(enabled: boolean): void;
 	switchCamera(facingMode: "user" | "environment"): void;
+	setSpeaker(enabled: boolean): void;
 };
 
 type CallOptions = {
@@ -151,6 +152,7 @@ function runCall({
 		hangUp: () => finish("ended"),
 		setMicrophone: (enabled) => void media?.setMicrophone(enabled),
 		setCamera: (enabled) => void media?.setCamera(enabled),
+		setSpeaker: (enabled) => media?.setSpeaker(enabled),
 		switchCamera: (facingMode) =>
 			void media
 				?.switchCamera(facingMode)

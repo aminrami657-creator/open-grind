@@ -3,6 +3,8 @@
 	import MicrophoneIcon from "phosphor-svelte/lib/MicrophoneIcon";
 	import MicrophoneSlashIcon from "phosphor-svelte/lib/MicrophoneSlashIcon";
 	import PhoneDisconnectIcon from "phosphor-svelte/lib/PhoneDisconnectIcon";
+	import SpeakerHighIcon from "phosphor-svelte/lib/SpeakerHighIcon";
+	import SpeakerSlashIcon from "phosphor-svelte/lib/SpeakerSlashIcon";
 	import VideoCameraIcon from "phosphor-svelte/lib/VideoCameraIcon";
 	import VideoCameraSlashIcon from "phosphor-svelte/lib/VideoCameraSlashIcon";
 	import { onDestroy, onMount, untrack } from "svelte";
@@ -29,6 +31,7 @@
 	let microphone = $state(true);
 	let camera = $state(true);
 	let front = true;
+	let speaker = $state(true);
 	let local: HTMLDivElement;
 	let remote: HTMLDivElement;
 	let call: OutgoingCall | undefined;
@@ -66,12 +69,12 @@
 		<p class="text-xs opacity-70" dir="ltr">{step}</p>
 	</div>
 	<div
-		class="absolute inset-x-0 bottom-0 flex justify-center gap-5 bg-linear-to-t from-black/70 to-transparent pt-10 pb-[calc(var(--safe-area-bottom)+1.5rem)]"
+		class="absolute inset-x-0 bottom-0 flex justify-center gap-3 bg-linear-to-t from-black/70 to-transparent pt-10 pb-[calc(var(--safe-area-bottom)+1.5rem)]"
 	>
 		{#if live}
 			<Button
 				variant="secondary"
-				class="size-16 rounded-full"
+				class="size-14 rounded-full"
 				aria-label={t("chat.videoCall.switchCamera")}
 				onclick={() =>
 					call?.switchCamera((front = !front) ? "user" : "environment")}
@@ -80,7 +83,7 @@
 			</Button>
 			<Button
 				variant="secondary"
-				class="size-16 rounded-full"
+				class="size-14 rounded-full"
 				aria-label={t("chat.videoCall.camera")}
 				aria-pressed={camera}
 				onclick={() => call?.setCamera((camera = !camera))}
@@ -93,7 +96,7 @@
 			</Button>
 			<Button
 				variant="secondary"
-				class="size-16 rounded-full"
+				class="size-14 rounded-full"
 				aria-label={t("chat.videoCall.microphone")}
 				aria-pressed={microphone}
 				onclick={() => call?.setMicrophone((microphone = !microphone))}
@@ -105,7 +108,20 @@
 				{/if}
 			</Button>
 			<Button
-				class="size-16 rounded-full bg-red-600 text-white hover:bg-red-700"
+				variant="secondary"
+				class="size-14 rounded-full"
+				aria-label={t("chat.videoCall.speaker")}
+				aria-pressed={speaker}
+				onclick={() => call?.setSpeaker((speaker = !speaker))}
+			>
+				{#if speaker}
+					<SpeakerHighIcon class="size-7" />
+				{:else}
+					<SpeakerSlashIcon class="size-7" />
+				{/if}
+			</Button>
+			<Button
+				class="size-14 rounded-full bg-red-600 text-white hover:bg-red-700"
 				aria-label={t("chat.videoCall.hangUp")}
 				onclick={() => call?.hangUp()}
 			>

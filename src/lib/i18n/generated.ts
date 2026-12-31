@@ -415,6 +415,7 @@ export interface Messages {
 	"chat.videoCall.hangUp": undefined;
 	"chat.videoCall.incoming": undefined;
 	"chat.videoCall.microphone": undefined;
+	"chat.videoCall.speaker": undefined;
 	"chat.videoCall.start": undefined;
 	"chat.videoCall.status.calling": undefined;
 	"chat.videoCall.status.ended": undefined;
