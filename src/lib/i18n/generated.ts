@@ -424,6 +424,7 @@ export interface Messages {
 	"chat.videoCall.status.outOfTime": undefined;
 	"chat.videoCall.status.ringing": undefined;
 	"chat.videoCall.status.talking": undefined;
+	"chat.videoCall.switchCamera": undefined;
 	"chat.videoCall.title": undefined;
 	"commands.commandCenter.a11y.list": undefined;
 	"commands.commandCenter.empty": undefined;

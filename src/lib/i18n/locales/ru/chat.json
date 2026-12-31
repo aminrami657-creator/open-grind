@@ -407,6 +407,7 @@
 		"start": "Начать видеозвонок",
 		"microphone": "Микрофон",
 		"camera": "Камера",
+		"switchCamera": "Сменить камеру",
 		"hangUp": "Завершить",
 		"status": {
 			"calling": "Вызов…",

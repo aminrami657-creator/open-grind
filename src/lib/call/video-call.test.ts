@@ -64,6 +64,7 @@ function setup(
 		renewToken: vi.fn(async () => {}),
 		setMicrophone: vi.fn(async () => {}),
 		setCamera: vi.fn(async () => {}),
+		switchCamera: vi.fn(async () => {}),
 		close: vi.fn(async () => {}),
 	};
 	const statuses: string[] = [];
@@ -178,6 +179,7 @@ describe("incoming call", () => {
 			renewToken: vi.fn(async () => {}),
 			setMicrophone: vi.fn(async () => {}),
 			setCamera: vi.fn(async () => {}),
+			switchCamera: vi.fn(async () => {}),
 			close: vi.fn(async () => {}),
 		};
 		const call = startIncomingCall({

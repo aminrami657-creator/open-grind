@@ -1,4 +1,5 @@
 <script lang="ts">
+	import CameraRotateIcon from "phosphor-svelte/lib/CameraRotateIcon";
 	import MicrophoneIcon from "phosphor-svelte/lib/MicrophoneIcon";
 	import MicrophoneSlashIcon from "phosphor-svelte/lib/MicrophoneSlashIcon";
 	import PhoneDisconnectIcon from "phosphor-svelte/lib/PhoneDisconnectIcon";
@@ -27,6 +28,7 @@
 	let step = $state("");
 	let microphone = $state(true);
 	let camera = $state(true);
+	let front = true;
 	let local: HTMLDivElement;
 	let remote: HTMLDivElement;
 	let call: OutgoingCall | undefined;
@@ -51,48 +53,68 @@
 	});
 </script>
 
-<p class="text-muted-foreground" aria-live="polite">
-	{t(`chat.videoCall.status.${status}`)}
-</p>
-<p class="text-muted-foreground text-xs" dir="ltr">{step}</p>
-<div class="relative min-h-72 flex-1 overflow-hidden rounded-2xl bg-black">
+<div class="relative min-h-0 flex-1 overflow-hidden bg-black text-white">
 	<div bind:this={remote} class="absolute inset-0"></div>
 	<div
 		bind:this={local}
-		class="absolute end-2 top-2 h-32 w-24 overflow-hidden rounded-lg"
+		class="absolute end-3 top-3 h-44 w-32 overflow-hidden rounded-2xl bg-neutral-800"
 	></div>
-</div>
-<div class="mt-auto flex justify-center gap-4">
-	{#if live}
-		<Button
-			variant="secondary"
-			size="icon"
-			aria-label={t("chat.videoCall.microphone")}
-			aria-pressed={microphone}
-			onclick={() => call?.setMicrophone((microphone = !microphone))}
-		>
-			{#if microphone}<MicrophoneIcon />{:else}<MicrophoneSlashIcon />{/if}
-		</Button>
-		<Button
-			variant="secondary"
-			size="icon"
-			aria-label={t("chat.videoCall.camera")}
-			aria-pressed={camera}
-			onclick={() => call?.setCamera((camera = !camera))}
-		>
-			{#if camera}<VideoCameraIcon />{:else}<VideoCameraSlashIcon />{/if}
-		</Button>
-		<Button
-			variant="destructive"
-			size="icon"
-			aria-label={t("chat.videoCall.hangUp")}
-			onclick={() => call?.hangUp()}
-		>
-			<PhoneDisconnectIcon />
-		</Button>
-	{:else}
-		<Button variant="secondary" onclick={onclose}>
-			{t("common.actions.close")}
-		</Button>
-	{/if}
+	<div class="absolute start-4 top-3 max-w-[50%]">
+		<p class="text-base font-medium drop-shadow" aria-live="polite">
+			{t(`chat.videoCall.status.${status}`)}
+		</p>
+		<p class="text-xs opacity-70" dir="ltr">{step}</p>
+	</div>
+	<div
+		class="absolute inset-x-0 bottom-0 flex justify-center gap-5 bg-linear-to-t from-black/70 to-transparent pt-10 pb-[calc(var(--safe-area-bottom)+1.5rem)]"
+	>
+		{#if live}
+			<Button
+				variant="secondary"
+				class="size-16 rounded-full"
+				aria-label={t("chat.videoCall.switchCamera")}
+				onclick={() =>
+					call?.switchCamera((front = !front) ? "user" : "environment")}
+			>
+				<CameraRotateIcon class="size-7" />
+			</Button>
+			<Button
+				variant="secondary"
+				class="size-16 rounded-full"
+				aria-label={t("chat.videoCall.camera")}
+				aria-pressed={camera}
+				onclick={() => call?.setCamera((camera = !camera))}
+			>
+				{#if camera}
+					<VideoCameraIcon class="size-7" />
+				{:else}
+					<VideoCameraSlashIcon class="size-7" />
+				{/if}
+			</Button>
+			<Button
+				variant="secondary"
+				class="size-16 rounded-full"
+				aria-label={t("chat.videoCall.microphone")}
+				aria-pressed={microphone}
+				onclick={() => call?.setMicrophone((microphone = !microphone))}
+			>
+				{#if microphone}
+					<MicrophoneIcon class="size-7" />
+				{:else}
+					<MicrophoneSlashIcon class="size-7" />
+				{/if}
+			</Button>
+			<Button
+				class="size-16 rounded-full bg-red-600 text-white hover:bg-red-700"
+				aria-label={t("chat.videoCall.hangUp")}
+				onclick={() => call?.hangUp()}
+			>
+				<PhoneDisconnectIcon class="size-7" />
+			</Button>
+		{:else}
+			<Button variant="secondary" onclick={onclose}>
+				{t("common.actions.close")}
+			</Button>
+		{/if}
+	</div>
 </div>

@@ -25,6 +25,7 @@ export type CallMedia = {
 	renewToken(token: string): Promise<void>;
 	setMicrophone(enabled: boolean): Promise<void>;
 	setCamera(enabled: boolean): Promise<void>;
+	switchCamera(facingMode: "user" | "environment"): Promise<void>;
 	close(): Promise<void>;
 };
 
@@ -112,6 +113,9 @@ export const createAgoraMedia: CallMediaFactory = (views, events) => {
 		},
 		async setCamera(enabled) {
 			await camera?.setEnabled(enabled);
+		},
+		async switchCamera(facingMode) {
+			await camera?.setDevice({ facingMode });
 		},
 		async close() {
 			closed = true;

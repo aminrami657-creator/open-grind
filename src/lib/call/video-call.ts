@@ -18,6 +18,7 @@ export type OutgoingCall = {
 	hangUp(): void;
 	setMicrophone(enabled: boolean): void;
 	setCamera(enabled: boolean): void;
+	switchCamera(facingMode: "user" | "environment"): void;
 };
 
 type CallOptions = {
@@ -150,5 +151,9 @@ function runCall({
 		hangUp: () => finish("ended"),
 		setMicrophone: (enabled) => void media?.setMicrophone(enabled),
 		setCamera: (enabled) => void media?.setCamera(enabled),
+		switchCamera: (facingMode) =>
+			void media
+				?.switchCamera(facingMode)
+				.catch((error: unknown) => console.error(error)),
 	};
 }

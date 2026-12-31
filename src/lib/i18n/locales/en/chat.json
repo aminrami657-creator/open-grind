@@ -399,6 +399,7 @@
 		"start": "Start video call",
 		"microphone": "Microphone",
 		"camera": "Camera",
+		"switchCamera": "Switch camera",
 		"hangUp": "Hang up",
 		"status": {
 			"calling": "Calling…",

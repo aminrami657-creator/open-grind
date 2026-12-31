@@ -59,9 +59,13 @@
 <Dialog.Root bind:open={() => open, (value) => (value ? (open = true) : close())}>
 	<Dialog.Content
 		interactOutsideBehavior="ignore"
-		class="flex min-h-[70dvh] flex-col"
+		class={started
+			? "flex top-0 left-0 h-dvh max-h-dvh w-screen max-w-none translate-x-0 translate-y-0 flex-col gap-0 rounded-none bg-black p-0 text-white ring-0 sm:max-w-none"
+			: "flex min-h-[70dvh] flex-col"}
 	>
-		<Dialog.Header>
+		<Dialog.Header
+			class={started ? "px-4 pt-[calc(var(--safe-area-top)+0.75rem)] pb-2" : ""}
+		>
 			<Dialog.Title>{name ?? t("chat.videoCall.title")}</Dialog.Title>
 			{#if !started}
 				<Dialog.Description>
