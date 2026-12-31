@@ -36,7 +36,11 @@ import {
 	resolveLazyProfile,
 	setCachedProfile,
 } from "./grid";
-import { dedupeGridProfiles, indexProfilesById } from "./grid-profiles";
+import {
+	dedupeGridProfiles,
+	indexProfilesById,
+	sortByDistance,
+} from "./grid-profiles";
 import { buildCascadeQuery } from "./grid-query";
 import { GridSearchFiltersState } from "./grid-search-filters-state.svelte";
 
@@ -45,7 +49,11 @@ const PUSH_DEEPLINK_WAIT_MS = 5000;
 class GridState {
 	filters = new GridSearchFiltersState({ onQueryChange: () => this.retry() });
 	items: GridProfile[] = $state.raw([]);
-	readonly profiles: GridProfile[] = $derived(dedupeGridProfiles(this.items));
+	// Sorted across pages: each page alone arrives nearest first, but a later
+	// page can hold someone closer than the end of an earlier one.
+	readonly profiles: GridProfile[] = $derived(
+		sortByDistance(dedupeGridProfiles(this.items)),
+	);
 	nextPage: number | null = $state(0);
 	readonly paging = new SentinelPaging({
 		loadPage: (page) => this.#loadPage(page),
