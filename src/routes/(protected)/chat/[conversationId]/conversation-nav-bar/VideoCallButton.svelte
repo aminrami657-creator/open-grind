@@ -72,6 +72,13 @@
 					{remaining !== null && remaining <= 0
 						? t("chat.videoCall.status.outOfTime")
 						: t("chat.videoCall.confirm")}
+					{#if remaining !== null && remaining > 0}
+						<span class="mt-2 block font-medium">
+							{t("chat.videoCall.remaining", {
+								time: `${Math.floor(remaining / 60)}:${String(Math.floor(remaining % 60)).padStart(2, "0")}`,
+							})}
+						</span>
+					{/if}
 				</Dialog.Description>
 			{/if}
 		</Dialog.Header>

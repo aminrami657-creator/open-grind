@@ -408,6 +408,8 @@ export interface Messages {
 	"chat.notification.picture": undefined;
 	"chat.notification.video": undefined;
 	"chat.notification.you": undefined;
+	"chat.quickReplies.remove": undefined;
+	"chat.quickReplies.save": undefined;
 	"chat.videoCall.answer": undefined;
 	"chat.videoCall.camera": undefined;
 	"chat.videoCall.confirm": undefined;
@@ -415,6 +417,7 @@ export interface Messages {
 	"chat.videoCall.hangUp": undefined;
 	"chat.videoCall.incoming": undefined;
 	"chat.videoCall.microphone": undefined;
+	"chat.videoCall.remaining": { time: string };
 	"chat.videoCall.speaker": undefined;
 	"chat.videoCall.start": undefined;
 	"chat.videoCall.status.calling": undefined;
@@ -1540,6 +1543,7 @@ export interface RichMessages {
 	"chat.message.status.sentAt": { time: "placeholder" };
 	"chat.message.unsupported": { type: "placeholder" };
 	"chat.message.voice.a11y.positionValue": { length: "placeholder"; position: "placeholder" };
+	"chat.videoCall.remaining": { time: "placeholder" };
 	"commands.commandCenter.suggestions.filterGrid": { prefix: "placeholder" };
 	"commands.commandCenter.suggestions.openProfileById": { prefix: "placeholder" };
 	"commands.commandCenter.suggestions.quickGoTo": { prefix: "placeholder" };

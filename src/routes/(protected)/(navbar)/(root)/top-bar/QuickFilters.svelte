@@ -9,6 +9,10 @@
 	import QuickFilterToggle from "#lib/components/filters/QuickFilterToggle.svelte";
 	import { gridState } from "#lib/grid/grid-state.svelte.ts";
 	import { t } from "#lib/i18n/index.ts";
+	import {
+		FilterBodyType,
+		FilterTribe,
+	} from "#lib/model/browse/grid/filters.ts";
 	import { sentFilterKeysWithoutQuickFilter } from "./quick-filters";
 
 	let {
@@ -20,6 +24,43 @@
 
 	const filters = $derived(gridState.filters.current);
 	const { ageEnabled, positionEnabled } = $derived(filters);
+	const sporty = $derived(
+		filters.tribesEnabled && filters.tribes.includes(FilterTribe.Jock),
+	);
+	const muscular = $derived(
+		filters.bodyTypesEnabled &&
+			filters.bodyTypes.includes(FilterBodyType.Muscular),
+	);
+
+	/** Adds or removes one value of a list filter, keeping the other picks. */
+	function picked<T>(on: boolean, enabled: boolean, values: T[], value: T) {
+		const others = enabled ? values.filter((item) => item !== value) : [];
+		return on ? [...others, value] : others;
+	}
+
+	function setSporty(on: boolean) {
+		const tribes = picked(
+			on,
+			filters.tribesEnabled,
+			filters.tribes,
+			FilterTribe.Jock,
+		);
+		gridState.filters.set({ tribes, tribesEnabled: tribes.length > 0 });
+	}
+
+	function setMuscular(on: boolean) {
+		const bodyTypes = picked(
+			on,
+			filters.bodyTypesEnabled,
+			filters.bodyTypes,
+			FilterBodyType.Muscular,
+		);
+		gridState.filters.set({
+			bodyTypes,
+			bodyTypesEnabled: bodyTypes.length > 0,
+		});
+	}
+
 	const sheetOnlyFiltersSent = $derived(
 		sentFilterKeysWithoutQuickFilter({
 			filters,
@@ -80,6 +121,12 @@
 		{@attach chips.chip("fresh")}
 	>
 		{t("common.filters.fresh")}
+	</QuickFilterToggle>
+	<QuickFilterToggle bind:pressed={() => sporty, setSporty}>
+		{t("profile.tribe.jock")}
+	</QuickFilterToggle>
+	<QuickFilterToggle bind:pressed={() => muscular, setMuscular}>
+		{t("profile.bodyType.muscular")}
 	</QuickFilterToggle>
 </div>
 

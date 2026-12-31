@@ -23,6 +23,7 @@
 	import ComposerReplyPreview from "./ComposerReplyPreview.svelte";
 	import ComposerSubmitButton from "./ComposerSubmitButton.svelte";
 	import { setMessageComposerContext } from "./message-composer-context.svelte";
+	import QuickReplies from "./QuickReplies.svelte";
 	import ComposerSendMedia from "./send-media/ComposerSendMedia.svelte";
 	import ComposerStickersTrigger from "./stickers/ComposerStickersTrigger.svelte";
 	import ComposerVoiceMessage from "./voice-message/ComposerVoiceMessage.svelte";
@@ -194,6 +195,9 @@
 >
 	{#if replyTo}
 		<ComposerReplyPreview message={replyTo} onCancel={onCancelReply} />
+	{/if}
+	{#if !disabled && !recording}
+		<QuickReplies bind:text={textContent} />
 	{/if}
 	<div
 		id={statusId}

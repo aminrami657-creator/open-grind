@@ -408,12 +408,17 @@
 			"talking": "In call",
 			"ended": "Call ended",
 			"noAnswer": "No answer",
-			"offline": "They can’t be called right now. They may be offline.",
+			"offline": "Grindr refused the call. The person may be offline or unable to take calls, you may not have chatted with them yet, or your call time is used up.",
 			"outOfTime": "Your video call time is used up.",
 			"failed": "The call could not start or was lost."
 		},
 		"incoming": "Incoming video call",
 		"answer": "Answer",
-		"decline": "Decline"
+		"decline": "Decline",
+		"remaining": "Call time left: {{time}}"
+	},
+	"quickReplies": {
+		"save": "Save as quick reply",
+		"remove": "Remove quick reply"
 	}
 }
