@@ -21,6 +21,7 @@
 	import { restoreScrollOnce } from "#lib/util/scroll-restore.svelte.ts";
 	import { SelectionSet } from "#lib/util/selection.svelte.ts";
 	import type { ConversationsState } from "#lib/chat/conversations-state.svelte.ts";
+	import { markUnread } from "#lib/chat/marked-unread.svelte.ts";
 	import ConversationsPagingTail from "./ConversationsPagingTail.svelte";
 	import ConversationsSelectionBar from "./ConversationsSelectionBar.svelte";
 	import DeleteConversationsDialog from "./DeleteConversationsDialog.svelte";
@@ -225,6 +226,12 @@
 		});
 	}
 
+	function markSelectedUnread() {
+		void exitSelectionKeepingFocus({
+			alongside: (conversationIds) => markUnread(conversationIds),
+		});
+	}
+
 	function requestDelete(conversationIds: string[]) {
 		deleteIds = conversationIds;
 		deleteDialogOpen = true;
@@ -271,6 +278,7 @@
 		{allMuted}
 		onPin={pinSelected}
 		onMute={muteSelected}
+		onMarkUnread={markSelectedUnread}
 		onDelete={() => requestDelete(selection.values())}
 		onClose={() => void exitSelectionKeepingFocus()}
 	/>

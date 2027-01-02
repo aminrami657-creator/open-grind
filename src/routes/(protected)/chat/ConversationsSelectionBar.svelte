@@ -2,6 +2,7 @@
 	import BellIcon from "phosphor-svelte/lib/BellIcon";
 	import BellSimpleSlashIcon from "phosphor-svelte/lib/BellSimpleSlashIcon";
 	import DotsThreeVerticalIcon from "phosphor-svelte/lib/DotsThreeVerticalIcon";
+	import EnvelopeIcon from "phosphor-svelte/lib/EnvelopeIcon";
 	import PushPinIcon from "phosphor-svelte/lib/PushPinIcon";
 	import PushPinSlashIcon from "phosphor-svelte/lib/PushPinSlashIcon";
 	import TrashIcon from "phosphor-svelte/lib/TrashIcon";
@@ -22,6 +23,7 @@
 		allMuted,
 		onPin,
 		onMute,
+		onMarkUnread,
 		onDelete,
 		onClose,
 	}: {
@@ -30,6 +32,7 @@
 		allMuted: boolean;
 		onPin: () => void;
 		onMute: () => void;
+		onMarkUnread: () => void;
 		onDelete: () => void;
 		onClose: () => void;
 	} = $props();
@@ -59,6 +62,14 @@
 			weight: "fill" as const,
 			destructive: false,
 			onSelect: onMute,
+		},
+		{
+			key: "unread" as const,
+			label: t("chat.conversations.selectionBar.actions.markUnread"),
+			icon: EnvelopeIcon,
+			weight: "fill" as const,
+			destructive: false,
+			onSelect: onMarkUnread,
 		},
 		{
 			key: "delete" as const,

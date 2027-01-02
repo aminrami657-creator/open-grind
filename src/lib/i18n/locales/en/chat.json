@@ -186,12 +186,14 @@
 				"pin": "Pin",
 				"unpin": "Unpin",
 				"mute": "Mute",
-				"unmute": "Unmute"
+				"unmute": "Unmute",
+				"markUnread": "Mark as unread"
 			},
 			"a11y": {
 				"actions": "Conversation actions",
 				"muted": "Muted",
-				"pinned": "Pinned"
+				"pinned": "Pinned",
+				"markedUnread": "Marked as unread"
 			}
 		},
 		"selectionBar": {
@@ -207,7 +209,8 @@
 				"unpin": "Unpin selected",
 				"mute": "Mute selected",
 				"unmute": "Unmute selected",
-				"delete": "Delete selected"
+				"delete": "Delete selected",
+				"markUnread": "Mark as unread"
 			}
 		}
 	},

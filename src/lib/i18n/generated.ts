@@ -303,8 +303,10 @@ export interface Messages {
 	"chat.conversations.errors.unmuteFailed": { count: number };
 	"chat.conversations.errors.unpinFailed": { count: number };
 	"chat.conversations.row.a11y.actions": undefined;
+	"chat.conversations.row.a11y.markedUnread": undefined;
 	"chat.conversations.row.a11y.muted": undefined;
 	"chat.conversations.row.a11y.pinned": undefined;
+	"chat.conversations.row.actions.markUnread": undefined;
 	"chat.conversations.row.actions.mute": undefined;
 	"chat.conversations.row.actions.pin": undefined;
 	"chat.conversations.row.actions.unmute": undefined;
@@ -314,6 +316,7 @@ export interface Messages {
 	"chat.conversations.selectionBar.a11y.exit": undefined;
 	"chat.conversations.selectionBar.a11y.navigation": undefined;
 	"chat.conversations.selectionBar.actions.delete": undefined;
+	"chat.conversations.selectionBar.actions.markUnread": undefined;
 	"chat.conversations.selectionBar.actions.mute": undefined;
 	"chat.conversations.selectionBar.actions.pin": undefined;
 	"chat.conversations.selectionBar.actions.unmute": undefined;

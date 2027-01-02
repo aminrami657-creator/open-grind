@@ -2,6 +2,7 @@
 	import { untrack } from "svelte";
 
 	import { getConversations } from "#lib/chat/conversations-context.svelte.ts";
+	import { clearMarkedUnread } from "#lib/chat/marked-unread.svelte.ts";
 	import { childSafetyReportShown } from "#lib/components/report/child-safety.ts";
 	import ChildSafetyReportButton from "#lib/components/report/ChildSafetyReportButton.svelte";
 	import ReportSheet from "#lib/components/report/ReportSheet.svelte";
@@ -70,6 +71,11 @@
 	});
 
 	setConversationState(() => conversationState);
+
+	$effect(() => {
+		const id = conversationId;
+		if (!leaving) untrack(() => clearMarkedUnread(id));
+	});
 
 	let composerHeight = $state(0);
 	let childSafetyReportOpen = $state(false);

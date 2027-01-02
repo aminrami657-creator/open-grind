@@ -189,12 +189,14 @@
 				"pin": "Épingler",
 				"unpin": "Désépingler",
 				"mute": "Désactiver les notifications",
-				"unmute": "Activer les notifications"
+				"unmute": "Activer les notifications",
+				"markUnread": "Marquer comme non lu"
 			},
 			"a11y": {
 				"actions": "Actions de la conversation",
 				"muted": "Notifications désactivées",
-				"pinned": "Épinglée"
+				"pinned": "Épinglée",
+				"markedUnread": "Marquée comme non lue"
 			}
 		},
 		"selectionBar": {
@@ -211,7 +213,8 @@
 				"unpin": "Désépingler la sélection",
 				"mute": "Désactiver les notifications de la sélection",
 				"unmute": "Activer les notifications de la sélection",
-				"delete": "Supprimer la sélection"
+				"delete": "Supprimer la sélection",
+				"markUnread": "Marquer comme non lu"
 			}
 		}
 	},

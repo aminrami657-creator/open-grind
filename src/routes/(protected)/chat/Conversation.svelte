@@ -3,11 +3,13 @@
 	import BellIcon from "phosphor-svelte/lib/BellIcon";
 	import BellSimpleSlashIcon from "phosphor-svelte/lib/BellSimpleSlashIcon";
 	import DotsThreeIcon from "phosphor-svelte/lib/DotsThreeIcon";
+	import EnvelopeIcon from "phosphor-svelte/lib/EnvelopeIcon";
 	import PushPinIcon from "phosphor-svelte/lib/PushPinIcon";
 	import PushPinSlashIcon from "phosphor-svelte/lib/PushPinSlashIcon";
 	import TrashIcon from "phosphor-svelte/lib/TrashIcon";
 
 	import { getConversations } from "#lib/chat/conversations-context.svelte.ts";
+	import { isMarkedUnread, markUnread } from "#lib/chat/marked-unread.svelte.ts";
 	import FavoriteStar from "#lib/components/profile/FavoriteStar.svelte";
 	import ProfileItem from "#lib/components/profile/ProfileItem.svelte";
 	import ProfileRightNowIndicator from "#lib/components/profile/ProfileRightNowIndicator.svelte";
@@ -57,6 +59,7 @@
 	const draft = $derived(conversations.drafts.get(conversationId));
 
 	const active = $derived(page.params.conversationId === conversationId);
+	const markedUnread = $derived(isMarkedUnread(conversationId));
 	const isSelected = $derived(selection?.has(conversationId) ?? false);
 
 	let contextMenuUsed = $state(false);
@@ -183,7 +186,7 @@
 					{
 						"font-medium text-white":
 							draft === "" &&
-							conversation.data.unreadCount > 0 &&
+							(conversation.data.unreadCount > 0 || markedUnread) &&
 							!conversation.data.muted,
 					},
 				]}
@@ -242,6 +245,12 @@
 							</Rich>
 						</span>
 					</Badge>
+				{:else if markedUnread}
+					<span class="size-3 rounded-full bg-primary">
+						<span class="sr-only"
+							>{t("chat.conversations.row.a11y.markedUnread")}</span
+						>
+					</span>
 				{/if}
 			</Item.Actions>
 		{/snippet}
@@ -291,6 +300,10 @@
 						<BellSimpleSlashIcon weight="fill" class="size-5" />
 						{t("chat.conversations.row.actions.mute")}
 					{/if}
+				</ContextMenu.Item>
+				<ContextMenu.Item onSelect={() => markUnread([conversationId])}>
+					<EnvelopeIcon weight="fill" class="size-5" />
+					{t("chat.conversations.row.actions.markUnread")}
 				</ContextMenu.Item>
 				<ContextMenu.Separator />
 				<ContextMenu.Item

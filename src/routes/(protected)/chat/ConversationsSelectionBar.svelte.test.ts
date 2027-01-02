@@ -20,6 +20,7 @@ function renderBar({
 		allMuted,
 		onPin: vi.fn(),
 		onMute: vi.fn(),
+		onMarkUnread: vi.fn(),
 		onDelete: vi.fn(),
 		onClose: vi.fn(),
 	});
