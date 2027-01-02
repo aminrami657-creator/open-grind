@@ -9,6 +9,8 @@ export type MediaEvents = {
 	remoteJoined(): void;
 	remoteLeft(): void;
 	tokenExpiring(): void;
+	/** Whether the other side is currently sending picture. */
+	remoteVideo?(on: boolean): void;
 	failed(): void;
 	/** Test build: names the step being waited on, to report a stuck call. */
 	step?(name: string): void;
@@ -83,13 +85,23 @@ export const createAgoraMedia: CallMediaFactory = (views, events) => {
 			rtc.on("user-left", () => events.remoteLeft());
 			rtc.on("user-published", (user, kind) => {
 				void rtc.subscribe(user, kind).then(() => {
-					if (kind === "video") user.videoTrack?.play(views.remote);
+					if (kind === "video") {
+						user.videoTrack?.play(views.remote);
+						events.remoteVideo?.(true);
+					}
 					else {
 						voice = user.audioTrack;
 						voice?.setVolume(speaker ? 100 : 0);
 						voice?.play();
 					}
 				}, console.error);
+			});
+			rtc.on("user-unpublished", (_user, kind) => {
+				if (kind === "video") events.remoteVideo?.(false);
+			});
+			rtc.on("user-info-updated", (_uid, message) => {
+				if (message === "mute-video") events.remoteVideo?.(false);
+				if (message === "unmute-video") events.remoteVideo?.(true);
 			});
 			rtc.on("token-privilege-will-expire", () => events.tokenExpiring());
 			rtc.on("connection-state-change", (state, _previous, reason) => {

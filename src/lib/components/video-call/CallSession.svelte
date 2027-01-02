@@ -22,6 +22,7 @@
 			views: { local: HTMLElement; remote: HTMLElement },
 			onStatus: (status: CallStatus) => void,
 			onStep: (step: string) => void,
+			onRemoteVideo: (on: boolean) => void,
 		) => OutgoingCall;
 		onclose: () => void;
 	} = $props();
@@ -32,6 +33,8 @@
 	let camera = $state(true);
 	let front = true;
 	let speaker = $state(true);
+	let seconds = $state(0);
+	let remoteVideo = $state(false);
 	let local: HTMLDivElement;
 	let remote: HTMLDivElement;
 	let call: OutgoingCall | undefined;
@@ -46,8 +49,24 @@
 			{ local, remote },
 			(next) => (status = next),
 			(next) => (step = next),
+			(on) => (remoteVideo = on),
 		);
 	});
+
+	// Counts from the moment the other side is connected.
+	$effect(() => {
+		if (status !== "talking") return;
+		const since = Date.now();
+		const tick = setInterval(
+			() => (seconds = Math.floor((Date.now() - since) / 1000)),
+			500,
+		);
+		return () => clearInterval(tick);
+	});
+
+	const duration = $derived(
+		`${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, "0")}`,
+	);
 
 	onDestroy(() => {
 		if (!call) return;
@@ -62,10 +81,21 @@
 		bind:this={local}
 		class="absolute end-3 top-3 h-44 w-32 overflow-hidden rounded-2xl bg-neutral-800"
 	></div>
+	<!-- The first seconds are left for their picture to arrive. -->
+	{#if status === "talking" && !remoteVideo && seconds >= 3}
+		<p class="absolute inset-x-6 top-1/2 text-center text-lg">
+			{t("chat.videoCall.remoteCameraOff")}
+		</p>
+	{/if}
 	<div class="absolute start-4 top-3 max-w-[50%]">
 		<p class="text-base font-medium drop-shadow" aria-live="polite">
 			{t(`chat.videoCall.status.${status}`)}
 		</p>
+		{#if status === "talking" || seconds > 0}
+			<p class="text-2xl font-semibold tabular-nums drop-shadow" dir="ltr">
+				{duration}
+			</p>
+		{/if}
 		<p class="text-xs opacity-70" dir="ltr">{step}</p>
 	</div>
 	<div

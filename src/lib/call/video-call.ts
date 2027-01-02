@@ -29,6 +29,7 @@ type CallOptions = {
 	views: { local: HTMLElement; remote: HTMLElement };
 	onStatus: (status: CallStatus) => void;
 	onStep?: (step: string) => void;
+	onRemoteVideo?: (on: boolean) => void;
 };
 
 export function startOutgoingCall({
@@ -61,6 +62,7 @@ function runCall({
 	views,
 	onStatus,
 	onStep,
+	onRemoteVideo,
 }: CallOptions & {
 	/** Known before joining for an incoming call: hanging up declines it. */
 	channelId?: string;
@@ -108,6 +110,7 @@ function runCall({
 			},
 			failed: () => finish("failed"),
 			step: (name) => onStep?.(name),
+			remoteVideo: (on) => onRemoteVideo?.(on),
 		});
 		// Camera and microphone first: a refusal must not ring the other person.
 		await media.prepare();

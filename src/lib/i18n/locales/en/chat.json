@@ -415,7 +415,8 @@
 		"incoming": "Incoming video call",
 		"answer": "Answer",
 		"decline": "Decline",
-		"remaining": "Call time left: {{time}}"
+		"remaining": "Call time left: {{time}}",
+		"remoteCameraOff": "The other person’s camera is off"
 	},
 	"quickReplies": {
 		"save": "Save as quick reply",

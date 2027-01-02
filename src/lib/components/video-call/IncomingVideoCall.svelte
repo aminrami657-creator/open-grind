@@ -109,7 +109,7 @@
 		{#if incoming && answered}
 			{@const { channelId } = incoming}
 			<CallSession
-				begin={(views, onStatus, onStep) =>
+				begin={(views, onStatus, onStep, onRemoteVideo) =>
 					startIncomingCall({
 						channelId,
 						ourProfileId,
@@ -118,6 +118,7 @@
 						views,
 						onStatus,
 						onStep,
+						onRemoteVideo,
 					})}
 				onclose={reset}
 			/>

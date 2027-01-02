@@ -418,6 +418,7 @@ export interface Messages {
 	"chat.videoCall.incoming": undefined;
 	"chat.videoCall.microphone": undefined;
 	"chat.videoCall.remaining": { time: string };
+	"chat.videoCall.remoteCameraOff": undefined;
 	"chat.videoCall.speaker": undefined;
 	"chat.videoCall.start": undefined;
 	"chat.videoCall.status.calling": undefined;

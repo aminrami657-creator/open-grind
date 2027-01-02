@@ -423,7 +423,8 @@
 		"incoming": "Appel vidéo entrant",
 		"answer": "Répondre",
 		"decline": "Refuser",
-		"remaining": "Temps d’appel restant : {{time}}"
+		"remaining": "Temps d’appel restant : {{time}}",
+		"remoteCameraOff": "La caméra de votre interlocuteur est éteinte"
 	},
 	"quickReplies": {
 		"save": "Enregistrer comme réponse rapide",

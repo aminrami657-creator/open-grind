@@ -84,7 +84,7 @@
 		</Dialog.Header>
 		{#if started}
 			<CallSession
-				begin={(views, onStatus, onStep) =>
+				begin={(views, onStatus, onStep, onRemoteVideo) =>
 					startOutgoingCall({
 						targetProfileId,
 						ourProfileId,
@@ -93,6 +93,7 @@
 						views,
 						onStatus,
 						onStep,
+						onRemoteVideo,
 					})}
 				onclose={close}
 			/>
